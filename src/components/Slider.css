@@ -1,0 +1,114 @@
+.slider-container {
+  width: 100%;
+  max-width: 1300px;
+  margin: auto;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+  background: url("/images/13.jpg") no-repeat center center/cover;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.swiper {
+  width: 100% !important;
+  overflow: hidden !important; 
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  overflow: hidden;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease;
+  width: 300px;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2),
+              0 4px 10px rgba(255, 255, 255, 0.4);
+}
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 300px;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #06060668;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.card-overlay {
+  padding: 15px;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.card-overlay h3 {
+  margin: 10px 0 5px;
+  font-size: 18px;
+}
+
+.card-overlay p {
+  font-size: 14px;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+ color: #ffffff !important;
+  font-size: 28px !important; 
+  font-weight: bold;
+  top: 50% !important;       
+  transform: translateY(-50%);
+  z-index: 1000; 
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  color: #2d76e4 !important;
+}
+
+.swiper-pagination {
+  position: relative !important; 
+  margin-top: 75px;   
+  bottom: 0 !important; 
+}
+
+.swiper-pagination-bullet {
+  background: #ffffff !important;
+  opacity: 0.6;
+  transition: 0.3s;
+}
+
+.swiper-pagination-bullet-active {
+  background: #2d76e4 !important;
+  opacity: 1;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden !important;
+  width: 100%;
+  max-width: 100%;
+}
