@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation, Pagination } from "swiper/modules"; 
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { motion } from "framer-motion";
 
 import "swiper/css";
@@ -12,7 +12,7 @@ const cards = [
   {
     title: "Casual Denim Style",
     image: "/images/1.jpg",
-desc: "Classic denim jacket with a red tee.",
+    desc: "Classic denim jacket with a red tee.",
   },
   {
     title: "Urban Denim Over Shirt",
@@ -70,11 +70,33 @@ desc: "Classic denim jacket with a red tee.",
     desc: "Modern sporty streetwear with jacket.",
   },
 ];
-
 const Slider = () => {
+  const swiperRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.code === "Space") {
+        e.preventDefault(); 
+        if (!swiperRef.current) return;
+
+        if (isPlaying) {
+          swiperRef.current.swiper.autoplay.stop();
+        } else {
+          swiperRef.current.swiper.autoplay.start();
+        }
+        setIsPlaying(!isPlaying);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isPlaying]);
+
   return (
     <div className="slider-container">
       <Swiper
+        ref={swiperRef}
         modules={[Autoplay, Navigation, Pagination]}
         spaceBetween={250}
         slidesPerView={4}
@@ -85,7 +107,7 @@ const Slider = () => {
           delay: 1500,
           disableOnInteraction: false,
         }}
-        speed={2000} 
+        speed={2000}
       >
         {cards.map((card, index) => (
           <SwiperSlide key={index}>
@@ -93,8 +115,12 @@ const Slider = () => {
               className="card"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -20, scale: 1.05, boxShadow: "0 8px 20px rgba(0,0,0,0.3)" }}
-              transition={{ duration: 0.6, delay: index * 0.1 }} 
+              whileHover={{
+                y: -20,
+                scale: 1.05,
+                boxShadow: "0 8px 20px rgba(0,0,0,0.3)",
+              }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
             >
               <div className="card-image-wrapper">
                 <img src={card.image} alt={card.title} className="card-image" />
@@ -107,8 +133,7 @@ const Slider = () => {
           </SwiperSlide>
         ))}
       </Swiper>
-      
-  </div>  
+    </div>
   );
 };
 
